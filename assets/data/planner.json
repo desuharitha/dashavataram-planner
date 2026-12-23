@@ -1,0 +1,1602 @@
+{
+ "year": 2027,
+ "months": [
+  {
+   "month": "January",
+   "avatar": "Matsya",
+   "epithet": "The Fish",
+   "sanskrit": "मत्स्य",
+   "telugu": "మత్స్య",
+   "blurb": "When the great flood came, he carried Manu, the seven sages and the seeds of life safely across.",
+   "practice": "This month: protect what matters most, and save one small good thing each day.",
+   "deep": "5d1514",
+   "accent": "9a4f46"
+  },
+  {
+   "month": "February",
+   "avatar": "Kurma",
+   "epithet": "The Tortoise",
+   "sanskrit": "कूर्म",
+   "telugu": "కూర్మ",
+   "blurb": "He held Mount Mandara steady on his back while the ocean was churned for the nectar of life.",
+   "practice": "This month: stay steady through effort. The nectar comes after the poison.",
+   "deep": "1c284f",
+   "accent": "52618d"
+  },
+  {
+   "month": "March",
+   "avatar": "Varaha",
+   "epithet": "The Boar",
+   "sanskrit": "वराह",
+   "telugu": "వరాహ",
+   "blurb": "He dived into the dark ocean and lifted Bhudevi, the Earth, gently upon his tusks.",
+   "practice": "This month: lift yourself, and others, out of whatever pulls you down. Care for the earth.",
+   "deep": "1a3f2b",
+   "accent": "50755a"
+  },
+  {
+   "month": "April",
+   "avatar": "Narasimha",
+   "epithet": "The Man-Lion",
+   "sanskrit": "नरसिंह",
+   "telugu": "నరసింహ",
+   "blurb": "He burst from a pillar at twilight to protect the child Prahlada, whose faith never wavered.",
+   "practice": "This month: hold your faith steady. There is always a way through.",
+   "deep": "682b12",
+   "accent": "a7623f"
+  },
+  {
+   "month": "May",
+   "avatar": "Vamana",
+   "epithet": "The Dwarf",
+   "sanskrit": "वामन",
+   "telugu": "వామన",
+   "blurb": "As a small boy he asked King Bali for three steps of land, and measured the universe.",
+   "practice": "This month: ask for little, give fully, and keep your word.",
+   "deep": "104645",
+   "accent": "437a78"
+  },
+  {
+   "month": "June",
+   "avatar": "Parashurama",
+   "epithet": "Rama With The Axe",
+   "sanskrit": "परशुराम",
+   "telugu": "పరశురామ",
+   "blurb": "The warrior-sage with Shiva's axe, who fought tyranny and taught Bhishma, Drona and Karna.",
+   "practice": "This month: stand up for what is right, and know when to lay down the axe.",
+   "deep": "3f1938",
+   "accent": "7b4d70"
+  },
+  {
+   "month": "July",
+   "avatar": "Rama",
+   "epithet": "The Prince Of Dharma",
+   "sanskrit": "राम",
+   "telugu": "రామ",
+   "blurb": "The prince who gave up a throne to keep his father's word, and lived by dharma in every trial.",
+   "practice": "This month: keep your promises, and treat everyone with dignity.",
+   "deep": "4a370c",
+   "accent": "a37f39"
+  },
+  {
+   "month": "August",
+   "avatar": "Krishna",
+   "epithet": "The Flute Player",
+   "sanskrit": "कृष्ण",
+   "telugu": "కృష్ణ",
+   "blurb": "The cowherd child and flute player, Arjuna's friend and the teacher of the Bhagavad Gita.",
+   "practice": "This month: do your duty with joy, and let go of the result.",
+   "deep": "0f3b5c",
+   "accent": "367093"
+  },
+  {
+   "month": "September",
+   "avatar": "Balarama",
+   "epithet": "The Bearer Of The Plough",
+   "sanskrit": "बलराम",
+   "telugu": "బలరామ",
+   "blurb": "Krishna's mighty elder brother, bearer of the plough: strong, simple and fair.",
+   "practice": "This month: be strong, plain-spoken and fair. Honour the land and those who feed you.",
+   "deep": "4d2d1b",
+   "accent": "8b5e42"
+  },
+  {
+   "month": "October",
+   "avatar": "Buddha",
+   "epithet": "The Awakened One",
+   "sanskrit": "बुद्ध",
+   "telugu": "బుద్ధ",
+   "blurb": "The prince who left his palace to understand suffering, and found the middle way.",
+   "practice": "This month: choose balance over extremes, and meet everyone with compassion.",
+   "deep": "364017",
+   "accent": "707b45"
+  },
+  {
+   "month": "November",
+   "avatar": "Kalki",
+   "epithet": "The Rider Of The White Horse",
+   "sanskrit": "कल्कि",
+   "telugu": "కల్కి",
+   "blurb": "The rider of the white horse: the promise that goodness returns at the end of every dark age.",
+   "practice": "This month: keep truth, compassion and hope alive in small daily acts.",
+   "deep": "232b36",
+   "accent": "5b6672"
+  },
+  {
+   "month": "December",
+   "avatar": "Veda Vyasa",
+   "epithet": "The Great Compiler",
+   "sanskrit": "वेदव्यास",
+   "telugu": "వేదవ్యాస",
+   "blurb": "The island-born sage who arranged the Vedas and gave us the Mahabharata and the Bhagavata.",
+   "practice": "This month: look back on the year's stories, and thank your teachers.",
+   "deep": "5b1c29",
+   "accent": "a05962"
+  }
+ ],
+ "days": {
+  "01-01": {
+   "moral": "Protect the small and the helpless. Greatness often first appears in a small form.",
+   "prompt": "Where was I kind today?"
+  },
+  "01-02": {
+   "moral": "Do not stay limited by the container you were given. Keep growing.",
+   "prompt": "How did I lift myself today?"
+  },
+  "01-03": {
+   "moral": "When something keeps growing beyond reason, pause and look for the divine in it.",
+   "prompt": "Where did I feel connected?"
+  },
+  "01-04": {
+   "moral": "When wisdom warns you, listen, and prepare in time.",
+   "prompt": "What did I learn today?"
+  },
+  "01-05": {
+   "moral": "Every ending is announced in small signs. Use the time you have well.",
+   "prompt": "How did I use my time today?"
+  },
+  "01-06": {
+   "moral": "Faith is preparing today for what you cannot yet see.",
+   "prompt": "What do I truly believe in?"
+  },
+  "01-07": {
+   "moral": "Save the seeds of good things: habits, kindness, hope. They begin new worlds.",
+   "prompt": "What am I hopeful about?"
+  },
+  "01-08": {
+   "moral": "Carry wise people with you through every storm.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "01-09": {
+   "moral": "When everything familiar disappears, hold on to what is steady within.",
+   "prompt": "What kept me calm today?"
+  },
+  "01-10": {
+   "moral": "Help often comes in the form you were promised. Stay watchful.",
+   "prompt": "What did I focus on today?"
+  },
+  "01-11": {
+   "moral": "Even what seems dangerous can become a support when used rightly.",
+   "prompt": "What did I do with skill?"
+  },
+  "01-12": {
+   "moral": "You do not need to see the shore. Keep holding the rope.",
+   "prompt": "What can I let go of today?"
+  },
+  "01-13": {
+   "moral": "Rest and endings belong to a larger rhythm. Trust the cycle.",
+   "prompt": "What do I want to cherish now?"
+  },
+  "01-14": {
+   "moral": "Knowledge is easily lost through carelessness. Guard what you have learnt.",
+   "prompt": "What did I learn today?"
+  },
+  "01-15": {
+   "moral": "What is truly sacred always finds its way back. Keep seeking it.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "01-16": {
+   "moral": "Use difficult journeys to learn. Every storm has a teacher in it.",
+   "prompt": "What became clear to me today?"
+  },
+  "01-17": {
+   "moral": "A small kindness by a river can change the fate of the world.",
+   "prompt": "What did I give today?"
+  },
+  "01-18": {
+   "moral": "After every flood there is ground again. Wait for it.",
+   "prompt": "What am I patiently enduring?"
+  },
+  "01-19": {
+   "moral": "Every morning is a new creation. Begin it with care.",
+   "prompt": "What step did I take today?"
+  },
+  "01-20": {
+   "moral": "Begin with what is simple and close to the source.",
+   "prompt": "Where was I humble today?"
+  },
+  "01-21": {
+   "moral": "Never judge by size. Small beginnings can carry the world.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "01-22": {
+   "moral": "Look after the boat that carries you: rest, eat well, stay calm.",
+   "prompt": "Was today balanced?"
+  },
+  "01-23": {
+   "moral": "Keep the bond with what you love strong, through daily practice.",
+   "prompt": "What did I do with love today?"
+  },
+  "01-24": {
+   "moral": "Find one steady point in your day, and tie yourself to it.",
+   "prompt": "What did I focus on today?"
+  },
+  "01-25": {
+   "moral": "Plant small seeds today for the person you wish to become.",
+   "prompt": "What good effort did I make?"
+  },
+  "01-26": {
+   "moral": "Good order protects everyone. Keep fair rules in your own life.",
+   "prompt": "Where did I choose what is right?",
+   "festival": "Republic Day"
+  },
+  "01-27": {
+   "moral": "Listen closely today, especially to the quiet voices.",
+   "prompt": "Where was I kind today?"
+  },
+  "01-28": {
+   "moral": "When guidance is clear and good, follow it fully.",
+   "prompt": "What part did I play today?"
+  },
+  "01-29": {
+   "moral": "When worry floods in, return to your breath, and to your boat.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "01-30": {
+   "moral": "Make room in your boat for others.",
+   "prompt": "Whom did I care for today?"
+  },
+  "01-31": {
+   "moral": "Help keeps arriving for those who keep doing good.",
+   "prompt": "What am I hopeful about?"
+  },
+  "02-01": {
+   "moral": "Receive every gift with respect. Carelessness wounds the giver.",
+   "prompt": "Where was I humble today?"
+  },
+  "02-02": {
+   "moral": "Respect is easy to give and costly to forget.",
+   "prompt": "What made me angry, and why?"
+  },
+  "02-03": {
+   "moral": "Strength fades without humility. Rebuild it step by step.",
+   "prompt": "How did I lift myself today?"
+  },
+  "02-04": {
+   "moral": "When you are lost, seek wise counsel before you act.",
+   "prompt": "What did I learn today?"
+  },
+  "02-05": {
+   "moral": "Sometimes you must work with those you disagree with to reach a greater good.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "02-06": {
+   "moral": "Big tasks need big effort, shared by many hands.",
+   "prompt": "What step did I take today?"
+  },
+  "02-07": {
+   "moral": "Ask for help when the load is too heavy for you.",
+   "prompt": "Whom did I care for today?"
+  },
+  "02-08": {
+   "moral": "Offer your strength for a good cause, even when it is hard.",
+   "prompt": "What did I give today?"
+  },
+  "02-09": {
+   "moral": "Pride chooses what looks grand; wisdom chooses what is right.",
+   "prompt": "What became clear to me today?"
+  },
+  "02-10": {
+   "moral": "Every great effort needs a steady foundation.",
+   "prompt": "Where did I stay balanced today?"
+  },
+  "02-11": {
+   "moral": "Be the steady base that others can rely on.",
+   "prompt": "What example did I set today?"
+  },
+  "02-12": {
+   "moral": "Stillness under pressure is a quiet kind of strength.",
+   "prompt": "What kept me calm today?"
+  },
+  "02-13": {
+   "moral": "Progress comes from steady, rhythmic effort.",
+   "prompt": "What did I practise today?"
+  },
+  "02-14": {
+   "moral": "Deep effort often brings up something difficult first. Do not stop there.",
+   "prompt": "What am I patiently enduring?"
+  },
+  "02-15": {
+   "moral": "Sometimes love means carrying a burden so that others are safe.",
+   "prompt": "Where was I kind today?"
+  },
+  "02-16": {
+   "moral": "Hold difficult things without letting them poison your heart.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "02-17": {
+   "moral": "Give the best things to those who will use them for good.",
+   "prompt": "What can I offer today?"
+  },
+  "02-18": {
+   "moral": "Not every treasure is meant for you. Let some pass.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "02-19": {
+   "moral": "What is lost through pride can return through effort.",
+   "prompt": "What am I hopeful about?"
+  },
+  "02-20": {
+   "moral": "Keep what is precious close to your heart.",
+   "prompt": "What did I do with love today?"
+  },
+  "02-21": {
+   "moral": "Make wishes that are good for others too.",
+   "prompt": "What am I holding on to?"
+  },
+  "02-22": {
+   "moral": "Prosperity follows patient, united effort.",
+   "prompt": "What good effort did I make?"
+  },
+  "02-23": {
+   "moral": "Grace chooses the one who does not grasp.",
+   "prompt": "Where is 'enough' for me?"
+  },
+  "02-24": {
+   "moral": "Health is the true nectar. Care for your body today.",
+   "prompt": "Was today balanced?"
+  },
+  "02-25": {
+   "moral": "Greed divides even those who worked together.",
+   "prompt": "Where is 'enough' for me?"
+  },
+  "02-26": {
+   "moral": "Wisdom can end a quarrel that force would only worsen.",
+   "prompt": "What did I do with skill?"
+  },
+  "02-27": {
+   "moral": "Deceit is seen through in time. Be who you are.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "02-28": {
+   "moral": "Quiet support stands behind every victory. Thank the steady ones in your life.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "03-01": {
+   "moral": "Never judge by appearance. The wise may come in small forms.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "03-02": {
+   "moral": "Pride in a position can cost you that position.",
+   "prompt": "Where was I humble today?"
+  },
+  "03-03": {
+   "moral": "Even when we stray, the way back is always open.",
+   "prompt": "What am I hopeful about?"
+  },
+  "03-04": {
+   "moral": "Strength can serve good or harm. Choose which.",
+   "prompt": "What is my duty right now?"
+  },
+  "03-05": {
+   "moral": "Strength that goes looking for a fight finds only trouble.",
+   "prompt": "What made me angry, and why?"
+  },
+  "03-06": {
+   "moral": "When the ground beneath you is taken away, look up for help.",
+   "prompt": "What do I truly believe in?"
+  },
+  "03-07": {
+   "moral": "Ask the questions that matter. They begin the answers.",
+   "prompt": "What did I learn today?"
+  },
+  "03-08": {
+   "moral": "When you do not know the way, pause and pray before you push.",
+   "prompt": "What did I do with love today?"
+  },
+  "03-09": {
+   "moral": "Great help can begin very small.",
+   "prompt": "Where did I feel connected?"
+  },
+  "03-10": {
+   "moral": "Recognise greatness when it appears, and honour it.",
+   "prompt": "What became clear to me today?"
+  },
+  "03-11": {
+   "moral": "Let your good purpose be heard.",
+   "prompt": "What did I face bravely?"
+  },
+  "03-12": {
+   "moral": "When the task is right, dive in. Hesitation drowns more than water.",
+   "prompt": "Where did I show courage?"
+  },
+  "03-13": {
+   "moral": "Trust your inner sense when your eyes cannot see.",
+   "prompt": "What did I focus on today?"
+  },
+  "03-14": {
+   "moral": "Those who wait in faith are never forgotten.",
+   "prompt": "What am I patiently enduring?"
+  },
+  "03-15": {
+   "moral": "Hold what is precious gently, even when you are strong.",
+   "prompt": "Whom did I care for today?"
+  },
+  "03-16": {
+   "moral": "Mockery says more about the mocker. Keep going.",
+   "prompt": "What kept me calm today?"
+  },
+  "03-17": {
+   "moral": "Protect what you love before you face what threatens it.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "03-18": {
+   "moral": "Face your challenges directly.",
+   "prompt": "Where did I show courage?"
+  },
+  "03-19": {
+   "moral": "Even an opponent can teach fairness. Learn from everyone.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "03-20": {
+   "moral": "Bring out your best strengths when it truly matters.",
+   "prompt": "What did I do with skill?"
+  },
+  "03-21": {
+   "moral": "Every ending is also a step forward.",
+   "prompt": "What feels unshakeable in me?"
+  },
+  "03-22": {
+   "moral": "Gratitude turns a rescue into a relationship.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "03-23": {
+   "moral": "Learn from the one who rescued you.",
+   "prompt": "What did I learn today?"
+  },
+  "03-24": {
+   "moral": "Make your foundation steady before you build.",
+   "prompt": "Where did I stay balanced today?"
+  },
+  "03-25": {
+   "moral": "Do not fear getting your hands dirty for something good.",
+   "prompt": "What did I do fully today?"
+  },
+  "03-26": {
+   "moral": "Strength is best used to lift, not to wound.",
+   "prompt": "Where was I kind today?"
+  },
+  "03-27": {
+   "moral": "Care for the earth that carries you. Save water, waste less.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "03-28": {
+   "moral": "When your mind sinks, dive in and lift it up.",
+   "prompt": "How did I lift myself today?"
+  },
+  "03-29": {
+   "moral": "Honour those who made room for you.",
+   "prompt": "Where was I humble today?"
+  },
+  "03-30": {
+   "moral": "Patience is not doing nothing. It is holding on.",
+   "prompt": "What am I patiently enduring?"
+  },
+  "03-31": {
+   "moral": "You are held. Step into the new month with trust.",
+   "prompt": "What can I let go of today?"
+  },
+  "04-01": {
+   "moral": "Grief turned to hatred harms the one who holds it.",
+   "prompt": "What made me angry, and why?"
+  },
+  "04-02": {
+   "moral": "Determination is powerful. Aim it at something good.",
+   "prompt": "What did I practise today?"
+  },
+  "04-03": {
+   "moral": "No clever loophole can shield us from the results of our actions.",
+   "prompt": "What did I do fully today?"
+  },
+  "04-04": {
+   "moral": "Power without humility turns everyone into an enemy.",
+   "prompt": "Where is 'enough' for me?"
+  },
+  "04-05": {
+   "moral": "Protect the innocent, whoever they belong to.",
+   "prompt": "Where was I kind today?"
+  },
+  "04-06": {
+   "moral": "What we hear early shapes who we become. Fill your mind with good things.",
+   "prompt": "What did I do with love today?"
+  },
+  "04-07": {
+   "moral": "Love can shape a heart before it knows it.",
+   "prompt": "Where did I feel connected?"
+  },
+  "04-08": {
+   "moral": "You can learn anything. Choose what you let shape your heart.",
+   "prompt": "What did I learn today?"
+  },
+  "04-09": {
+   "moral": "Speak your truth gently, even to those in power.",
+   "prompt": "Were my words kind and true?"
+  },
+  "04-10": {
+   "moral": "Share what is good with friends. Goodness spreads.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "04-11": {
+   "moral": "Anger at another's faith often hides our own fear.",
+   "prompt": "What made me angry, and why?"
+  },
+  "04-12": {
+   "moral": "Fear has little power over a heart at peace.",
+   "prompt": "What did I face bravely?"
+  },
+  "04-13": {
+   "moral": "What is meant to crush you cannot touch your spirit.",
+   "prompt": "Where did I show courage?"
+  },
+  "04-14": {
+   "moral": "When you fall, faith can be your soft landing.",
+   "prompt": "What do I truly believe in?"
+  },
+  "04-15": {
+   "moral": "Turn your mind to the good, and much bitterness loses its power.",
+   "prompt": "What can I let go of today?"
+  },
+  "04-16": {
+   "moral": "Goodness survives the fire. Ill intent burns itself.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "04-17": {
+   "moral": "You can stand firm without hating anyone.",
+   "prompt": "Whom can I forgive?"
+  },
+  "04-18": {
+   "moral": "Know what you value, and no pressure will move you.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "04-19": {
+   "moral": "See the divine in everything around you.",
+   "prompt": "Where did I feel connected?"
+  },
+  "04-20": {
+   "moral": "Be careful what you mock.",
+   "prompt": "Where was I humble today?"
+  },
+  "04-21": {
+   "moral": "When truth appears, it can surprise everyone.",
+   "prompt": "What became clear to me today?"
+  },
+  "04-22": {
+   "moral": "There is always a way through, even when every door seems closed.",
+   "prompt": "What am I hopeful about?"
+  },
+  "04-23": {
+   "moral": "Look in the in-between places; answers often hide there.",
+   "prompt": "What doubt can I set aside?"
+  },
+  "04-24": {
+   "moral": "No boon or trick can outrun the consequences of cruelty.",
+   "prompt": "What did I do fully today?"
+  },
+  "04-25": {
+   "moral": "Even righteous anger needs to be calmed.",
+   "prompt": "What made me angry, and why?"
+  },
+  "04-26": {
+   "moral": "Give strong feelings time and space to settle.",
+   "prompt": "What kept me calm today?"
+  },
+  "04-27": {
+   "moral": "Innocence and love can calm the fiercest storm.",
+   "prompt": "What did I do with love today?"
+  },
+  "04-28": {
+   "moral": "Gentle words can soothe great anger.",
+   "prompt": "Were my words kind and true?"
+  },
+  "04-29": {
+   "moral": "Ask for a pure heart, and forgive those who hurt you.",
+   "prompt": "Whom can I forgive?"
+  },
+  "04-30": {
+   "moral": "Lead with a soft heart and a strong spine.",
+   "prompt": "What example did I set today?"
+  },
+  "05-01": {
+   "moral": "Good roots show in generous branches.",
+   "prompt": "What did I give today?"
+  },
+  "05-02": {
+   "moral": "Victory brings responsibility as well as power.",
+   "prompt": "What example did I set today?"
+  },
+  "05-03": {
+   "moral": "A mother's grief moves heaven. Honour your mother's feelings.",
+   "prompt": "Where was I kind today?"
+  },
+  "05-04": {
+   "moral": "When you feel helpless, begin a small, disciplined practice.",
+   "prompt": "What did I practise today?"
+  },
+  "05-05": {
+   "moral": "Steady devotion is never wasted.",
+   "prompt": "What did I do with love today?"
+  },
+  "05-06": {
+   "moral": "Sincere prayer is heard.",
+   "prompt": "What do I truly believe in?"
+  },
+  "05-07": {
+   "moral": "Greatness can come in small packages.",
+   "prompt": "Where was I humble today?"
+  },
+  "05-08": {
+   "moral": "Every gift carries a lesson. Use your gifts well.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "05-09": {
+   "moral": "Begin with simple tools and a clean heart.",
+   "prompt": "Was today balanced?"
+  },
+  "05-10": {
+   "moral": "Go where good things are happening.",
+   "prompt": "What step did I take today?"
+  },
+  "05-11": {
+   "moral": "Treat every guest as sacred.",
+   "prompt": "Whom did I care for today?"
+  },
+  "05-12": {
+   "moral": "Ask modestly. Contentment is a quiet wealth.",
+   "prompt": "Was today balanced?"
+  },
+  "05-13": {
+   "moral": "Contentment can puzzle those who have plenty.",
+   "prompt": "Where is 'enough' for me?"
+  },
+  "05-14": {
+   "moral": "Listen to warnings, but stay true to your values.",
+   "prompt": "What doubt can I set aside?"
+  },
+  "05-15": {
+   "moral": "Your word is your wealth. Keep it.",
+   "prompt": "Were my words kind and true?"
+  },
+  "05-16": {
+   "moral": "Blocking another's good deed harms you too.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "05-17": {
+   "moral": "Once you decide to give, give fully.",
+   "prompt": "What did I give today?"
+  },
+  "05-18": {
+   "moral": "Small beginnings can become vast.",
+   "prompt": "How did I lift myself today?"
+  },
+  "05-19": {
+   "moral": "One step taken fully can change everything.",
+   "prompt": "What step did I take today?"
+  },
+  "05-20": {
+   "moral": "Keep stepping. The next step takes you higher.",
+   "prompt": "What good effort did I make?"
+  },
+  "05-21": {
+   "moral": "Even a humble act of washing feet can become a sacred river.",
+   "prompt": "What did I do with love today?"
+  },
+  "05-22": {
+   "moral": "When you have given everything else, offer yourself.",
+   "prompt": "What can I let go of today?"
+  },
+  "05-23": {
+   "moral": "Humility at the end of pride is true greatness.",
+   "prompt": "Where was I humble today?"
+  },
+  "05-24": {
+   "moral": "Stand by those you love when they are tested.",
+   "prompt": "Whom did I care for today?"
+  },
+  "05-25": {
+   "moral": "Losing pride can be a blessing in disguise.",
+   "prompt": "What became clear to me today?"
+  },
+  "05-26": {
+   "moral": "A fall can be the start of a better life.",
+   "prompt": "What am I hopeful about?"
+  },
+  "05-27": {
+   "moral": "Integrity wins even the Lord's friendship.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "05-28": {
+   "moral": "Generosity outlives power. Be remembered for it.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "05-29": {
+   "moral": "Goodness is rewarded, even if later than expected.",
+   "prompt": "What good effort did I make?"
+  },
+  "05-30": {
+   "moral": "Take three steps today: one for your body, one for your mind, one for your spirit.",
+   "prompt": "Where did I stay balanced today?"
+  },
+  "05-31": {
+   "moral": "Ask little, give much, and stay humble.",
+   "prompt": "Where was I humble today?"
+  },
+  "06-01": {
+   "moral": "Your roots give you strength. Honour them.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "06-02": {
+   "moral": "Earn your tools through effort and devotion.",
+   "prompt": "What did I practise today?"
+  },
+  "06-03": {
+   "moral": "Learn from the best you can find, with humility.",
+   "prompt": "What did I learn today?"
+  },
+  "06-04": {
+   "moral": "A pure, focused mind gives quiet power.",
+   "prompt": "What did I focus on today?"
+  },
+  "06-05": {
+   "moral": "A moment of distraction can cost much. Guard your attention.",
+   "prompt": "What did I focus on today?"
+  },
+  "06-06": {
+   "moral": "Obedience without thought can bring sorrow. Think before you act.",
+   "prompt": "What doubt can I set aside?"
+  },
+  "06-07": {
+   "moral": "Use every chance to heal what was broken.",
+   "prompt": "Whom can I forgive?"
+  },
+  "06-08": {
+   "moral": "Hospitality is sacred. Never abuse it.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "06-09": {
+   "moral": "Greed can turn a guest into a thief.",
+   "prompt": "Where is 'enough' for me?"
+  },
+  "06-10": {
+   "moral": "Stand up for those who are wronged.",
+   "prompt": "Where did I show courage?"
+  },
+  "06-11": {
+   "moral": "Strength used for justice is honourable.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "06-12": {
+   "moral": "Even a victory needs reflection.",
+   "prompt": "Whom can I forgive?"
+  },
+  "06-13": {
+   "moral": "Revenge breeds more revenge. Choose differently.",
+   "prompt": "What made me angry, and why?"
+  },
+  "06-14": {
+   "moral": "Grief can harden into a vow. Make your vows wisely.",
+   "prompt": "What feels unshakeable in me?"
+  },
+  "06-15": {
+   "moral": "Fighting injustice is good; being consumed by it is not.",
+   "prompt": "Where did I stay balanced today?"
+  },
+  "06-16": {
+   "moral": "Honour the dead, but do not let grief rule the living.",
+   "prompt": "What do I want to cherish now?"
+  },
+  "06-17": {
+   "moral": "Let go of what you have won.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "06-18": {
+   "moral": "When you give, give completely.",
+   "prompt": "What did I give today?"
+  },
+  "06-19": {
+   "moral": "When you let go, new land appears.",
+   "prompt": "What am I hopeful about?"
+  },
+  "06-20": {
+   "moral": "Share your knowledge generously.",
+   "prompt": "What did I learn today?"
+  },
+  "06-21": {
+   "moral": "Teachers and students may disagree. Keep the respect.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "06-22": {
+   "moral": "Give what you have to those who sincerely ask.",
+   "prompt": "What did I give today?"
+  },
+  "06-23": {
+   "moral": "Truth told late costs more than truth told early.",
+   "prompt": "Were my words kind and true?"
+  },
+  "06-24": {
+   "moral": "Devotion shows in what you quietly endure.",
+   "prompt": "What did I do with love today?"
+  },
+  "06-25": {
+   "moral": "Begin with honesty. Whatever is built on a lie is fragile.",
+   "prompt": "Were my words kind and true?"
+  },
+  "06-26": {
+   "moral": "Anger often comes from feeling disrespected. Ask before you strike.",
+   "prompt": "What made me angry, and why?"
+  },
+  "06-27": {
+   "moral": "Know when your time has passed, and bless the next.",
+   "prompt": "Where was I humble today?"
+  },
+  "06-28": {
+   "moral": "Seeing the truth clearly calms the mind.",
+   "prompt": "What became clear to me today?"
+  },
+  "06-29": {
+   "moral": "After action, return to stillness.",
+   "prompt": "What kept me calm today?"
+  },
+  "06-30": {
+   "moral": "Keep learning and keep teaching. That is how wisdom lives on.",
+   "prompt": "What did I learn today?"
+  },
+  "07-01": {
+   "moral": "Share your blessings among those you love.",
+   "prompt": "What did I give today?"
+  },
+  "07-02": {
+   "moral": "Brothers and sisters are lifelong companions. Cherish them.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "07-03": {
+   "moral": "Let the young face challenges with good mentors beside them.",
+   "prompt": "Where did I show courage?"
+  },
+  "07-04": {
+   "moral": "Protect those who are doing good work.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "07-05": {
+   "moral": "Restore dignity to those who have suffered.",
+   "prompt": "Where was I kind today?"
+  },
+  "07-06": {
+   "moral": "Skill carried with humility wins hearts.",
+   "prompt": "What did I do with skill?"
+  },
+  "07-07": {
+   "moral": "Walk through life with someone who shares your values.",
+   "prompt": "Where did I feel connected?"
+  },
+  "07-08": {
+   "moral": "Old promises can be used unfairly. Promise wisely.",
+   "prompt": "Were my words kind and true?"
+  },
+  "07-09": {
+   "moral": "Accept difficult duty with grace.",
+   "prompt": "What is my duty right now?"
+  },
+  "07-10": {
+   "moral": "Love means walking together through hard times.",
+   "prompt": "What did I do with love today?"
+  },
+  "07-11": {
+   "moral": "Loyal service is a form of love.",
+   "prompt": "Whom did I care for today?"
+  },
+  "07-12": {
+   "moral": "Friendship does not see rank.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "07-13": {
+   "moral": "Do not accept what is not rightfully yours.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "07-14": {
+   "moral": "Serve with humility, even when you hold power.",
+   "prompt": "Where was I humble today?"
+  },
+  "07-15": {
+   "moral": "Love makes the humblest offering precious.",
+   "prompt": "What did I do with love today?"
+  },
+  "07-16": {
+   "moral": "Small conflicts can grow large. Handle them with care.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "07-17": {
+   "moral": "Some attractions are traps. Pause before you chase.",
+   "prompt": "What am I holding on to?"
+  },
+  "07-18": {
+   "moral": "Respect the boundaries that keep you safe.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "07-19": {
+   "moral": "Do the right thing even when you cannot win.",
+   "prompt": "Where did I show courage?"
+  },
+  "07-20": {
+   "moral": "One meeting can change a life. Stay open.",
+   "prompt": "What do I truly believe in?"
+  },
+  "07-21": {
+   "moral": "Promise help to your friends, and keep it.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "07-22": {
+   "moral": "You are stronger than you remember.",
+   "prompt": "How did I lift myself today?"
+  },
+  "07-23": {
+   "moral": "A small sign of love can renew hope.",
+   "prompt": "What am I hopeful about?"
+  },
+  "07-24": {
+   "moral": "Courage under pressure lights the way.",
+   "prompt": "What did I face bravely?"
+  },
+  "07-25": {
+   "moral": "Never turn away someone who seeks shelter.",
+   "prompt": "Where was I kind today?"
+  },
+  "07-26": {
+   "moral": "No help is too small.",
+   "prompt": "What good effort did I make?"
+  },
+  "07-27": {
+   "moral": "United effort builds impossible bridges.",
+   "prompt": "What step did I take today?"
+  },
+  "07-28": {
+   "moral": "Go the extra mile for those you love.",
+   "prompt": "Whom did I care for today?"
+  },
+  "07-29": {
+   "moral": "Arrogance falls, however mighty it seems.",
+   "prompt": "Where was I humble today?"
+  },
+  "07-30": {
+   "moral": "Welcome good things with light.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "07-31": {
+   "moral": "Rule your own life with fairness and kindness.",
+   "prompt": "What example did I set today?"
+  },
+  "08-01": {
+   "moral": "Light can be born in the darkest place.",
+   "prompt": "What am I hopeful about?"
+  },
+  "08-02": {
+   "moral": "Love finds a way through every storm.",
+   "prompt": "Where did I show courage?"
+  },
+  "08-03": {
+   "moral": "Love makes a family.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "08-04": {
+   "moral": "Harm disguised as care is undone by truth.",
+   "prompt": "What became clear to me today?"
+  },
+  "08-05": {
+   "moral": "The infinite hides in the ordinary. Look closely.",
+   "prompt": "Where did I feel connected?"
+  },
+  "08-06": {
+   "moral": "Joy and playfulness are sacred too.",
+   "prompt": "What did I do with love today?"
+  },
+  "08-07": {
+   "moral": "Love binds what force cannot.",
+   "prompt": "What can I let go of today?"
+  },
+  "08-08": {
+   "moral": "Clear the poison from your surroundings with courage.",
+   "prompt": "What did I face bravely?"
+  },
+  "08-09": {
+   "moral": "Shelter others when storms come.",
+   "prompt": "Whom did I care for today?"
+  },
+  "08-10": {
+   "moral": "It is never too late to set pride down.",
+   "prompt": "Where was I humble today?"
+  },
+  "08-11": {
+   "moral": "Make your work beautiful, and it will draw others.",
+   "prompt": "What did I do with skill?"
+  },
+  "08-12": {
+   "moral": "Simple work, done with love, is worship.",
+   "prompt": "What did I do fully today?"
+  },
+  "08-13": {
+   "moral": "Love given fully is felt by everyone.",
+   "prompt": "What did I do with love today?"
+  },
+  "08-14": {
+   "moral": "Every season of life has its farewell.",
+   "prompt": "What do I want to cherish now?"
+  },
+  "08-15": {
+   "moral": "Freedom is won with courage and kept with goodness.",
+   "prompt": "Where did I choose what is right?",
+   "festival": "Independence Day"
+  },
+  "08-16": {
+   "moral": "Learn with full attention; it speeds everything.",
+   "prompt": "What did I focus on today?"
+  },
+  "08-17": {
+   "moral": "Repay your teachers with what they most need.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "08-18": {
+   "moral": "True friends are equals, whatever their wealth.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "08-19": {
+   "moral": "The heart can teach what books cannot.",
+   "prompt": "What did I learn today?"
+  },
+  "08-20": {
+   "moral": "Speak up for your own life.",
+   "prompt": "Where did I show courage?"
+  },
+  "08-21": {
+   "moral": "Build a home where people feel safe.",
+   "prompt": "What example did I set today?"
+  },
+  "08-22": {
+   "moral": "Answer false blame with patient truth.",
+   "prompt": "Were my words kind and true?"
+  },
+  "08-23": {
+   "moral": "Free those who are trapped.",
+   "prompt": "Where was I kind today?"
+  },
+  "08-24": {
+   "moral": "Help reaches those who call sincerely.",
+   "prompt": "What do I truly believe in?"
+  },
+  "08-25": {
+   "moral": "Love matters more than luxury.",
+   "prompt": "What did I do with love today?"
+  },
+  "08-26": {
+   "moral": "Do your duty with your whole heart, and let go of the result.",
+   "prompt": "What did I do fully today?"
+  },
+  "08-27": {
+   "moral": "A small gift given with love is a treasure.",
+   "prompt": "What did I give today?"
+  },
+  "08-28": {
+   "moral": "Honour your friends, whatever you become.",
+   "prompt": "Where was I humble today?"
+  },
+  "08-29": {
+   "moral": "Small joys for loved ones are worth the effort.",
+   "prompt": "Whom did I care for today?"
+  },
+  "08-30": {
+   "moral": "Prepare those you love for life without you.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "08-31": {
+   "moral": "Leave every chapter with forgiveness.",
+   "prompt": "Whom can I forgive?"
+  },
+  "09-01": {
+   "moral": "Protection sometimes means letting go.",
+   "prompt": "What can I let go of today?"
+  },
+  "09-02": {
+   "moral": "Strength is a gift. Use it to protect.",
+   "prompt": "What is my duty right now?"
+  },
+  "09-03": {
+   "moral": "Look after those younger than you.",
+   "prompt": "Whom did I care for today?"
+  },
+  "09-04": {
+   "moral": "Differences make a family beautiful.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "09-05": {
+   "moral": "Remove what keeps good things from others.",
+   "prompt": "What did I give today?"
+  },
+  "09-06": {
+   "moral": "Stay alert, even at play.",
+   "prompt": "What did I focus on today?"
+  },
+  "09-07": {
+   "moral": "Honour those who grow our food.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "09-08": {
+   "moral": "Simple tools in steady hands do great work.",
+   "prompt": "What did I do with skill?"
+  },
+  "09-09": {
+   "moral": "Make the effort; don't just wait.",
+   "prompt": "What step did I take today?"
+  },
+  "09-10": {
+   "moral": "Adapt to each other in a relationship.",
+   "prompt": "Where did I stay balanced today?"
+  },
+  "09-11": {
+   "moral": "Teach without favour.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "09-12": {
+   "moral": "Affection should not blind us to right and wrong.",
+   "prompt": "What became clear to me today?"
+  },
+  "09-13": {
+   "moral": "Try peace first.",
+   "prompt": "What kept me calm today?"
+  },
+  "09-14": {
+   "moral": "Patience has limits when injustice persists.",
+   "prompt": "Where did I show courage?"
+  },
+  "09-15": {
+   "moral": "It is never too late to say sorry.",
+   "prompt": "Whom can I forgive?"
+  },
+  "09-16": {
+   "moral": "Cheating has consequences. Play fair.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "09-17": {
+   "moral": "When you cannot choose a side honestly, step away.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "09-18": {
+   "moral": "Seek peace when the world is at war.",
+   "prompt": "What kept me calm today?"
+  },
+  "09-19": {
+   "moral": "Anger acts fast; regret lasts long.",
+   "prompt": "What made me angry, and why?"
+  },
+  "09-20": {
+   "moral": "Repair the harm you cause.",
+   "prompt": "What did I do fully today?"
+  },
+  "09-21": {
+   "moral": "Be present for those you have taught.",
+   "prompt": "What example did I set today?"
+  },
+  "09-22": {
+   "moral": "Speak up for fairness, even for an opponent.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "09-23": {
+   "moral": "Listen to the whole story before you judge.",
+   "prompt": "What became clear to me today?"
+  },
+  "09-24": {
+   "moral": "A brother's support is a treasure.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "09-25": {
+   "moral": "Be a resting place for those you love.",
+   "prompt": "Whom did I care for today?"
+  },
+  "09-26": {
+   "moral": "Leave in peace when your work is done.",
+   "prompt": "What feels unshakeable in me?"
+  },
+  "09-27": {
+   "moral": "Prepare the ground before you plant.",
+   "prompt": "What did I practise today?"
+  },
+  "09-28": {
+   "moral": "Real strength needs no show.",
+   "prompt": "Where was I humble today?"
+  },
+  "09-29": {
+   "moral": "Respect the land, and the people who work it.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "09-30": {
+   "moral": "Be straightforward; it saves much trouble.",
+   "prompt": "Were my words kind and true?"
+  },
+  "10-01": {
+   "moral": "Dreams of goodness can guide us.",
+   "prompt": "What am I hopeful about?"
+  },
+  "10-02": {
+   "moral": "Every new life is a garden of possibilities.",
+   "prompt": "What feels unshakeable in me?",
+   "festival": "Gandhi Jayanti"
+  },
+  "10-03": {
+   "moral": "See the greatness in children.",
+   "prompt": "What became clear to me today?"
+  },
+  "10-04": {
+   "moral": "Life belongs to the one who protects it.",
+   "prompt": "Where was I kind today?"
+  },
+  "10-05": {
+   "moral": "Quiet moments of stillness are precious. Notice them.",
+   "prompt": "What kept me calm today?"
+  },
+  "10-06": {
+   "moral": "Love and responsibility walk together.",
+   "prompt": "What did I do with love today?"
+  },
+  "10-07": {
+   "moral": "Too much comfort can hide the truth.",
+   "prompt": "Was today balanced?"
+  },
+  "10-08": {
+   "moral": "Ageing comes to all. Respect the old.",
+   "prompt": "What do I want to cherish now?"
+  },
+  "10-09": {
+   "moral": "Health is precious. Care for it, and for the sick.",
+   "prompt": "Where was I kind today?"
+  },
+  "10-10": {
+   "moral": "Life is short. Live it meaningfully.",
+   "prompt": "What do I want to cherish now?"
+  },
+  "10-11": {
+   "moral": "Peace is possible even amid suffering.",
+   "prompt": "What kept me calm today?"
+  },
+  "10-12": {
+   "moral": "Love can feel like a tie. Hold it gently.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "10-13": {
+   "moral": "Some journeys must begin quietly.",
+   "prompt": "Where did I show courage?"
+  },
+  "10-14": {
+   "moral": "Let go of old identities in order to grow.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "10-15": {
+   "moral": "Extremes do not lead to wisdom.",
+   "prompt": "Was today balanced?"
+  },
+  "10-16": {
+   "moral": "Find the middle way.",
+   "prompt": "Where did I stay balanced today?"
+  },
+  "10-17": {
+   "moral": "Accept kindness; it gives strength.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "10-18": {
+   "moral": "Commit fully to what matters.",
+   "prompt": "What did I practise today?"
+  },
+  "10-19": {
+   "moral": "Desire and fear will come. Let them pass.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "10-20": {
+   "moral": "Let the earth ground you.",
+   "prompt": "What did I face bravely?"
+  },
+  "10-21": {
+   "moral": "Awakening comes after patient effort.",
+   "prompt": "What good effort did I make?"
+  },
+  "10-22": {
+   "moral": "Share what you learn.",
+   "prompt": "What did I learn today?"
+  },
+  "10-23": {
+   "moral": "Every problem has a cause and a way through.",
+   "prompt": "What became clear to me today?"
+  },
+  "10-24": {
+   "moral": "Small right choices make a good life.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "10-25": {
+   "moral": "Calm can stop violence.",
+   "prompt": "What kept me calm today?"
+  },
+  "10-26": {
+   "moral": "Grief is shared by all. You are not alone.",
+   "prompt": "What feels unshakeable in me?"
+  },
+  "10-27": {
+   "moral": "Bring your wisdom home gently.",
+   "prompt": "Where was I humble today?"
+  },
+  "10-28": {
+   "moral": "The best gift to children is wisdom.",
+   "prompt": "What did I give today?"
+  },
+  "10-29": {
+   "moral": "Loving kindness calms the wild.",
+   "prompt": "Where was I kind today?"
+  },
+  "10-30": {
+   "moral": "Be your own light.",
+   "prompt": "How did I lift myself today?"
+  },
+  "10-31": {
+   "moral": "All things pass. Strive on with care.",
+   "prompt": "What do I want to cherish now?"
+  },
+  "11-01": {
+   "moral": "Protect the weak when you see them hurt.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "11-02": {
+   "moral": "Hold on to truth even when much is lost.",
+   "prompt": "Were my words kind and true?"
+  },
+  "11-03": {
+   "moral": "Close the doors of your life to what weakens you.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "11-04": {
+   "moral": "In noisy times, keep your mind clear.",
+   "prompt": "What kept me calm today?"
+  },
+  "11-05": {
+   "moral": "Value people more than possessions.",
+   "prompt": "Where is 'enough' for me?"
+  },
+  "11-06": {
+   "moral": "A simple daily practice can carry you far.",
+   "prompt": "What did I do with love today?"
+  },
+  "11-07": {
+   "moral": "Darkness never has the last word.",
+   "prompt": "What am I hopeful about?"
+  },
+  "11-08": {
+   "moral": "Greatness can come from simple places.",
+   "prompt": "Where was I humble today?"
+  },
+  "11-09": {
+   "moral": "Good parents nurture great souls. Thank yours.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "11-10": {
+   "moral": "Learn from those who walked before you.",
+   "prompt": "What did I learn today?"
+  },
+  "11-11": {
+   "moral": "Receive your tools with gratitude, and use them well.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "11-12": {
+   "moral": "Keep your mind clean and quick.",
+   "prompt": "What did I focus on today?"
+  },
+  "11-13": {
+   "moral": "Good messengers carry truth.",
+   "prompt": "Were my words kind and true?"
+  },
+  "11-14": {
+   "moral": "Love built on goodness lasts.",
+   "prompt": "What did I do with love today?"
+  },
+  "11-15": {
+   "moral": "Cut through confusion with clear knowledge.",
+   "prompt": "What did I learn today?"
+  },
+  "11-16": {
+   "moral": "Truth always returns.",
+   "prompt": "Where did I choose what is right?"
+  },
+  "11-17": {
+   "moral": "Do not wait for a hero; be one in small ways.",
+   "prompt": "What step did I take today?"
+  },
+  "11-18": {
+   "moral": "Keep a clean heart.",
+   "prompt": "What feels unshakeable in me?"
+  },
+  "11-19": {
+   "moral": "Every season passes. Stay steady.",
+   "prompt": "How did I use my time today?"
+  },
+  "11-20": {
+   "moral": "Light one small lamp of goodness today.",
+   "prompt": "What good effort did I make?"
+  },
+  "11-21": {
+   "moral": "Guard your honesty.",
+   "prompt": "Were my words kind and true?"
+  },
+  "11-22": {
+   "moral": "Heal one hurt today with kindness.",
+   "prompt": "Where was I kind today?"
+  },
+  "11-23": {
+   "moral": "Practise one small discipline today.",
+   "prompt": "What did I practise today?"
+  },
+  "11-24": {
+   "moral": "Keep your thoughts clean.",
+   "prompt": "Where did I hold myself back well?"
+  },
+  "11-25": {
+   "moral": "Repeat a good word, or a sacred name, today.",
+   "prompt": "What did I do with love today?"
+  },
+  "11-26": {
+   "moral": "Face your fears with purpose.",
+   "prompt": "What did I face bravely?"
+  },
+  "11-27": {
+   "moral": "Never lose hope.",
+   "prompt": "What am I hopeful about?"
+  },
+  "11-28": {
+   "moral": "Fight ideas that harm, not the people who hold them.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "11-29": {
+   "moral": "Let go, to make room.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "11-30": {
+   "moral": "Carry hope into the last month of the year.",
+   "prompt": "What do I truly believe in?"
+  },
+  "12-01": {
+   "moral": "Where you begin does not limit where you go.",
+   "prompt": "How did I lift myself today?"
+  },
+  "12-02": {
+   "moral": "Names describe how we look; deeds show who we are.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "12-03": {
+   "moral": "Keep the promises you make to your parents.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "12-04": {
+   "moral": "Time alone for learning is precious.",
+   "prompt": "What did I practise today?"
+  },
+  "12-05": {
+   "moral": "Organise knowledge so others can learn it.",
+   "prompt": "What did I learn today?"
+  },
+  "12-06": {
+   "moral": "Make complex things simple for others.",
+   "prompt": "What did I do with skill?"
+  },
+  "12-07": {
+   "moral": "Share the load. Teach others.",
+   "prompt": "What example did I set today?"
+  },
+  "12-08": {
+   "moral": "Stories carry wisdom to everyone.",
+   "prompt": "What did I learn today?"
+  },
+  "12-09": {
+   "moral": "Answer when your family needs you.",
+   "prompt": "Whom did I care for today?"
+  },
+  "12-10": {
+   "moral": "Every child is different. Love them all.",
+   "prompt": "Did I treat everyone equally?"
+  },
+  "12-11": {
+   "moral": "Bless generously.",
+   "prompt": "What did I give today?"
+  },
+  "12-12": {
+   "moral": "Begin big dreams with clear intention.",
+   "prompt": "What step did I take today?"
+  },
+  "12-13": {
+   "moral": "Choose good partners for great tasks.",
+   "prompt": "Which friend am I grateful for?"
+  },
+  "12-14": {
+   "moral": "Good agreements are fair to both sides.",
+   "prompt": "Were my words kind and true?"
+  },
+  "12-15": {
+   "moral": "Understand before you act.",
+   "prompt": "What became clear to me today?"
+  },
+  "12-16": {
+   "moral": "Do what it takes to finish good work.",
+   "prompt": "What did I do fully today?"
+  },
+  "12-17": {
+   "moral": "Make time to think.",
+   "prompt": "What did I focus on today?"
+  },
+  "12-18": {
+   "moral": "Great stories hold all of life. Keep reading them.",
+   "prompt": "What did I learn today?"
+  },
+  "12-19": {
+   "moral": "Share what you see, honestly.",
+   "prompt": "Were my words kind and true?"
+  },
+  "12-20": {
+   "moral": "Comfort those who grieve.",
+   "prompt": "Where was I kind today?"
+  },
+  "12-21": {
+   "moral": "Remember those you have lost, with love.",
+   "prompt": "What feels unshakeable in me?"
+  },
+  "12-22": {
+   "moral": "Even great work can leave us restless. Listen to that feeling.",
+   "prompt": "What doubt can I set aside?"
+  },
+  "12-23": {
+   "moral": "Devotion completes what knowledge begins.",
+   "prompt": "What did I do with love today?"
+  },
+  "12-24": {
+   "moral": "Write from the heart.",
+   "prompt": "What can I offer today?"
+  },
+  "12-25": {
+   "moral": "Pass on what you love.",
+   "prompt": "What did I give today?"
+  },
+  "12-26": {
+   "moral": "Freedom grows from detachment.",
+   "prompt": "What can I hold more lightly?"
+  },
+  "12-27": {
+   "moral": "Make your thoughts clear and brief.",
+   "prompt": "What became clear to me today?"
+  },
+  "12-28": {
+   "moral": "Thank your teachers.",
+   "prompt": "Whom am I grateful to today?"
+  },
+  "12-29": {
+   "moral": "Wisdom never dies.",
+   "prompt": "What feels unshakeable in me?"
+  },
+  "12-30": {
+   "moral": "Every story ends. Carry its lessons forward.",
+   "prompt": "What did I learn today?"
+  },
+  "12-31": {
+   "moral": "Look back on your year with gratitude, and begin again.",
+   "prompt": "What am I hopeful about?"
+  }
+ }
+}
