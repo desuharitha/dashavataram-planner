@@ -13,6 +13,12 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Fill in anything still sitting in an inner folder
+        run: |
+          # Top-level files always win; the inner folder only supplies what is missing.
+          find . -path '*/assets/data/planner.json' -not -path './assets/*' | while read -r f; do
+            cp -rn "${f%/assets/data/planner.json}"/. . || true
+          done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,15 +27,8 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Generate the Android project if it is not in the repo
-        run: |
-          if [ ! -d android ]; then
-            flutter create --platforms=android --org com.dashavataram --project-name dashavataram_planner .
-            M=android/app/src/main/AndroidManifest.xml
-            # Fonts are downloaded on first run, so release builds need internet access.
-            sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' "$M"
-            sed -i 's#android:label="[^"]*"#android:label="Dashavataram"#' "$M"
-          fi
+      - name: Generate the Android project
+        run: bash native/setup_android.sh
       - name: Use the shared test key so updates install over the old version
         run: |
           mkdir -p ~/.android
