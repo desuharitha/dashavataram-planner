@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'data.dart';
 import 'style.dart';
+import 'voice.dart';
 
 void open(BuildContext context, Widget page) {
   Navigator.of(context)
@@ -16,13 +19,15 @@ class SavedField extends StatefulWidget {
       this.hint,
       this.minLines = 1,
       this.maxLines,
-      this.size = 18});
+      this.size = 18,
+      this.dictate = false});
   final String initial;
   final ValueChanged<String> onChanged;
   final String? hint;
   final int minLines;
   final int? maxLines;
   final double size;
+  final bool dictate;
 
   @override
   State<SavedField> createState() => _SavedFieldState();
@@ -38,21 +43,34 @@ class _SavedFieldState extends State<SavedField> {
     super.dispose();
   }
 
+  void _append(String words) {
+    final old = _c.text.trimRight();
+    final all = old.isEmpty ? words : '$old $words';
+    _c.value = TextEditingValue(
+        text: all, selection: TextSelection.collapsed(offset: all.length));
+    widget.onChanged(all);
+  }
+
   @override
-  Widget build(BuildContext context) => TextField(
-        controller: _c,
-        onChanged: widget.onChanged,
-        minLines: widget.minLines,
-        maxLines: widget.maxLines,
-        textCapitalization: TextCapitalization.sentences,
-        style: body(widget.size, ink),
-        decoration: InputDecoration(
-          hintText: widget.hint,
-          hintStyle: verse(widget.size - 3, ink.withAlpha(150)),
-          border: InputBorder.none,
-          isDense: true,
-        ),
-      );
+  Widget build(BuildContext context) {
+    final field = TextField(
+      controller: _c,
+      onChanged: widget.onChanged,
+      minLines: widget.minLines,
+      maxLines: widget.maxLines,
+      textCapitalization: TextCapitalization.sentences,
+      style: body(widget.size, ink),
+      decoration: InputDecoration(
+        hintText: widget.hint,
+        hintStyle: verse(widget.size - 3, ink.withAlpha(150)),
+        border: InputBorder.none,
+        isDense: true,
+      ),
+    );
+    if (!widget.dictate) return field;
+    return Column(
+        children: <Widget>[field, DictateBar(onText: _append)]);
+  }
 }
 
 class HomePage extends StatelessWidget {
@@ -94,7 +112,7 @@ class HomePage extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                     lit == 0
-                        ? 'Write in your diary to light the first lamp'
+                        ? 'Write or speak in your diary to light the first lamp'
                         : '$lit of 365 lamps lit',
                     textAlign: TextAlign.center,
                     style: verse(15, cream)),
@@ -269,11 +287,13 @@ class _DayViewState extends State<DayView> {
             initial: entry.diary,
             hint: info.prompt,
             minLines: 6,
+            dictate: true,
             onChanged: (v) {
               entry.diary = v;
               store.saveEntry(date);
             },
           ),
+          VoiceNotes(date: date, color: month.deep),
           const Divider(height: 32),
           Center(child: HabitMuggu(done: entry.habits, color: month.deep)),
           const SizedBox(height: 6),
@@ -312,6 +332,7 @@ class _DayViewState extends State<DayView> {
             initial: entry.shloka,
             hint: 'What I learnt',
             minLines: 2,
+            dictate: true,
             onChanged: (v) {
               entry.shloka = v;
               store.saveEntry(date);
@@ -579,42 +600,144 @@ class MonthGrid extends StatelessWidget {
   }
 }
 
-class StoryPage extends StatelessWidget {
+class StoryPage extends StatefulWidget {
   const StoryPage(this.month, {super.key});
   final MonthInfo month;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: MugguPage(
-          color: month.accent,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 22, 16, 32),
-            children: <Widget>[
-              Text(month.telugu,
-                  textAlign: TextAlign.center, style: body(28, month.deep)),
-              Text('The story of ${month.avatar}',
-                  textAlign: TextAlign.center, style: title(14, month.deep)),
-              const SizedBox(height: 16),
-              // Tap for a zoomable view: the story is an image, not live text.
-              GestureDetector(
-                onTap: () => open(context, _StoryZoom(month)),
-                child: Image.asset(month.story,
-                    color: ink,
-                    semanticLabel: 'Telugu story of ${month.avatar}'),
-              ),
-              const SizedBox(height: 12),
-              Text('Tap the story to enlarge it',
-                  textAlign: TextAlign.center,
-                  style: body(14, ink.withAlpha(170))),
-              const SizedBox(height: 20),
-              Text(month.practice,
-                  textAlign: TextAlign.center, style: verse(18, month.deep)),
-            ],
-          ),
-        ),
-      );
+  State<StoryPage> createState() => _StoryPageState();
 }
 
+class _StoryPageState extends State<StoryPage> {
+  final Voice _voice = Voice.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice.sentence = 0;
+  }
+
+  @override
+  void dispose() {
+    _voice.pauseNarration().ignore();
+    super.dispose();
+  }
+
+  Future<void> _listen(int from) async {
+    try {
+      await _voice.narrate(widget.month.number, from);
+      if (!mounted) await _voice.pauseNarration();
+    } on PlatformException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        duration: const Duration(seconds: 8),
+        content: Text(e.code == 'noTelugu'
+            ? 'This phone needs a Telugu voice to read the story.'
+            : 'The story could not be read aloud. Please try again.'),
+        action: e.code == 'noTelugu'
+            ? SnackBarAction(
+                label: 'Get voice',
+                onPressed: () => _voice.installTeluguVoice().ignore())
+            : null,
+      ));
+    } on MissingPluginException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Voice is not included in this build.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final month = widget.month;
+    final lines = Planner.instance.stories[month.number - 1];
+    return Scaffold(
+      body: MugguPage(
+        color: month.accent,
+        child: ListenableBuilder(
+          listenable: _voice,
+          builder: (context, _) {
+            final reading = _voice.narrating == month.number;
+            final started = reading || _voice.sentence > 0;
+            final size = 20.0 + 2 * Store.instance.count('story.size');
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(18, 22, 18, 32),
+              children: <Widget>[
+                Text(month.telugu,
+                    textAlign: TextAlign.center, style: body(28, month.deep)),
+                Text('The story of ${month.avatar}',
+                    textAlign: TextAlign.center,
+                    style: title(14, month.deep)),
+                const SizedBox(height: 14),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                          backgroundColor: month.deep,
+                          foregroundColor: cream),
+                      icon: Icon(reading ? Icons.pause : Icons.volume_up),
+                      label: Text(
+                          reading
+                              ? 'Pause'
+                              : started
+                                  ? 'Continue'
+                                  : 'కథ వినండి',
+                          style: body(17, cream)),
+                      onPressed: () => reading
+                          ? _voice.pauseNarration()
+                          : _listen(_voice.sentence),
+                    ),
+                    if (started)
+                      IconButton(
+                          tooltip: 'Start again',
+                          color: month.deep,
+                          icon: const Icon(Icons.replay),
+                          onPressed: () => _listen(0)),
+                    IconButton(
+                      tooltip: 'Change text size',
+                      color: month.deep,
+                      icon: const Icon(Icons.format_size),
+                      onPressed: () => setState(() => Store.instance.setCount(
+                          'story.size',
+                          (Store.instance.count('story.size') + 1) % 5)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text.rich(
+                  TextSpan(children: <InlineSpan>[
+                    for (var i = 0; i < lines.length; i++)
+                      TextSpan(
+                        text: '${lines[i]} ',
+                        style: started && i == _voice.sentence
+                            ? TextStyle(
+                                backgroundColor: gold.withAlpha(150))
+                            : null,
+                      ),
+                  ]),
+                  style: body(size, ink).copyWith(height: 1.7),
+                ),
+                const SizedBox(height: 20),
+                Text(month.practice,
+                    textAlign: TextAlign.center,
+                    style: verse(18, month.deep)),
+                TextButton(
+                  onPressed: () => open(context, _StoryZoom(month)),
+                  child: Text('See the original page',
+                      style: body(15, month.deep)),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// The story exactly as printed, for checking the typed text against.
 class _StoryZoom extends StatelessWidget {
   const _StoryZoom(this.month);
   final MonthInfo month;
@@ -659,6 +782,7 @@ class LetterPage extends StatelessWidget {
                 initial: Store.instance.text(id),
                 hint: hint,
                 minLines: 14,
+                dictate: true,
                 onChanged: (v) => Store.instance.setText(id, v),
               ),
             ],

@@ -14,9 +14,13 @@ void main() {
       ..sketch = <List<double>>[
         <double>[.1, .2]
       ];
+    e.notes.add(VoiceNote('2027-01-01-5', 42));
     final back = DayEntry.fromJson(e.toJson());
     expect(back.diary, 'నమస్తే');
     expect(back.habits[3], isTrue);
+    expect(back.notes.single.seconds, 42);
+    // Entries saved before voice notes existed must still open.
+    expect(DayEntry.fromJson(<String, dynamic>{'diary': 'a'}).notes, isEmpty);
     expect(back.sketch.first, <double>[.1, .2]);
   });
 
@@ -24,6 +28,10 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
     await tester.runAsync(Planner.load);
     expect(Planner.instance.months.length, 12);
+    expect(Planner.instance.stories.length, 12);
+    for (final story in Planner.instance.stories) {
+      expect(story.length, greaterThan(9));
+    }
     for (var i = 0; i < Planner.length; i++) {
       expect(Planner.instance.day(Planner.dateAt(i)).moral, isNotEmpty);
     }

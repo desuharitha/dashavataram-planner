@@ -37,9 +37,12 @@ class DayInfo {
 }
 
 class Planner {
-  Planner._(this.months, this.days);
+  Planner._(this.months, this.days, this.stories);
   final List<MonthInfo> months;
   final Map<String, DayInfo> days;
+
+  /// Telugu story for each month, split into sentences for narration.
+  final List<List<String>> stories;
 
   static late Planner instance;
   static const int year = 2027;
@@ -55,7 +58,12 @@ class Planner {
     }
     final days = (j['days'] as Map<String, dynamic>)
         .map((k, v) => MapEntry(k, DayInfo(v as Map<String, dynamic>)));
-    instance = Planner._(months, days);
+    final told = jsonDecode(
+        await rootBundle.loadString('assets/data/stories.json')) as List<dynamic>;
+    final stories = told
+        .map((s) => (s as String).split(RegExp(r'(?<=[.!?])\s+')))
+        .toList();
+    instance = Planner._(months, days, stories);
   }
 
   MonthInfo monthOf(DateTime d) => months[d.month - 1];
@@ -78,6 +86,13 @@ class Planner {
       '${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 }
 
+/// A recording. The audio file itself is kept by native/MainActivity.kt.
+class VoiceNote {
+  VoiceNote(this.id, this.seconds);
+  final String id;
+  final int seconds;
+}
+
 /// Everything the user writes. Stored only on this device.
 class DayEntry {
   DayEntry();
@@ -87,7 +102,10 @@ class DayEntry {
   /// Sketch strokes, each a flat list x0,y0,x1,y1... in the range 0..1.
   List<List<double>> sketch = <List<double>>[];
 
-  bool get lit => diary.trim().isNotEmpty;
+  List<VoiceNote> notes = <VoiceNote>[];
+
+  /// Writing or speaking both light the day's lamp.
+  bool get lit => diary.trim().isNotEmpty || notes.isNotEmpty;
 
   factory DayEntry.fromJson(Map<String, dynamic> j) {
     final e = DayEntry();
@@ -102,6 +120,10 @@ class DayEntry {
             .map((v) => (v as num).toDouble())
             .toList())
         .toList();
+    e.notes = (j['notes'] as List<dynamic>? ?? <dynamic>[])
+        .map((n) => VoiceNote((n as Map<String, dynamic>)['id'] as String,
+            (n['seconds'] as num).toInt()))
+        .toList();
     return e;
   }
 
@@ -110,6 +132,10 @@ class DayEntry {
         'shloka': shloka,
         'habits': habits,
         'sketch': sketch,
+        'notes': <Map<String, dynamic>>[
+          for (final n in notes)
+            <String, dynamic>{'id': n.id, 'seconds': n.seconds}
+        ],
       };
 }
 
