@@ -1,4 +1,4 @@
-name: Build APK
+name: Build app
 on:
   push:
     branches: [main, master]
@@ -10,7 +10,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Fill in anything still sitting in an inner folder
@@ -27,16 +27,33 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Generate the Android project
-        run: bash native/setup_android.sh
-      - name: Use the shared test key so updates install over the old version
-        run: |
-          mkdir -p ~/.android
-          cp tool/debug.keystore ~/.android/debug.keystore
-      - run: flutter pub get
-      - run: flutter test
-      - run: flutter build apk --release --build-number=${{ github.run_number }}
+      - name: Test and build
+        run: bash native/build.sh ${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: dashavataram-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashavataram-web
+          path: build/web
+      - name: Prepare the website for GitHub Pages
+        run: |
+          cp -r build/web pages
+          sed -i 's#<base href="/">#<base href="/${{ github.event.repository.name }}/">#' pages/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
