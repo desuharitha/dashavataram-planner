@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'data.dart';
@@ -41,7 +42,18 @@ class MugguPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: gold, width: 1.5),
               ),
-              child: Material(color: Colors.transparent, child: child),
+              child: Material(
+                color: Colors.transparent,
+                // Phones have a back gesture; browsers need a button.
+                child: !kIsWeb
+                    ? child
+                    : Column(children: <Widget>[
+                        const Align(
+                            alignment: Alignment.centerLeft,
+                            child: BackButton(color: maroon)),
+                        Expanded(child: child),
+                      ]),
+              ),
             ),
           ),
         ),

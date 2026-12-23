@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data.dart';
 import 'style.dart';
+import 'sync.dart';
 import 'voice.dart';
 
 void open(BuildContext context, Widget page) {
@@ -36,6 +38,17 @@ class SavedField extends StatefulWidget {
 class _SavedFieldState extends State<SavedField> {
   late final TextEditingController _c =
       TextEditingController(text: widget.initial);
+
+  @override
+  void didUpdateWidget(SavedField old) {
+    super.didUpdateWidget(old);
+    // Text changed by sync rather than by typing here.
+    if (widget.initial != _c.text) {
+      _c.value = TextEditingValue(
+          text: widget.initial,
+          selection: TextSelection.collapsed(offset: widget.initial.length));
+    }
+  }
 
   @override
   void dispose() {
@@ -168,6 +181,7 @@ class HomePage extends StatelessWidget {
                           hint:
                               'What I hope you bring, who I want to become, and what I promise myself this year.',
                           color: maroon)),
+                  _nav(context, Icons.sync, 'Sync', const AccountPage()),
                 ]),
               ],
             );
@@ -216,14 +230,20 @@ class _DayPagerState extends State<DayPager> {
           controller: _c,
           itemCount: Planner.length,
           itemBuilder: (context, i) =>
-              DayView(Planner.dateAt(i), key: ValueKey<int>(i)),
+              DayView(Planner.dateAt(i),
+                  key: ValueKey<int>(i),
+                  onMove: (step) => _c.animateToPage(
+                      (i + step).clamp(0, Planner.length - 1).toInt(),
+                      duration: const Duration(milliseconds: 350),
+                      curve: Curves.easeInOut)),
         ),
       );
 }
 
 class DayView extends StatefulWidget {
-  const DayView(this.date, {super.key});
+  const DayView(this.date, {super.key, required this.onMove});
   final DateTime date;
+  final ValueChanged<int> onMove;
 
   @override
   State<DayView> createState() => _DayViewState();
@@ -259,7 +279,10 @@ class _DayViewState extends State<DayView> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: store, builder: _page);
+
+  Widget _page(BuildContext context, Widget? _) {
     final date = widget.date;
     final month = Planner.instance.monthOf(date);
     final info = Planner.instance.day(date);
@@ -269,11 +292,25 @@ class _DayViewState extends State<DayView> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 32),
         children: <Widget>[
-          Text(
-              '${weekdays[date.weekday - 1]} · ${date.day} ${month.name}'
-                  .toUpperCase(),
-              textAlign: TextAlign.center,
-              style: title(14, month.deep)),
+          Row(children: <Widget>[
+            IconButton(
+                tooltip: 'Previous day',
+                color: month.deep,
+                icon: const Icon(Icons.chevron_left),
+                onPressed: () => widget.onMove(-1)),
+            Expanded(
+              child: Text(
+                  '${weekdays[date.weekday - 1]} · ${date.day} ${month.name}'
+                      .toUpperCase(),
+                  textAlign: TextAlign.center,
+                  style: title(14, month.deep)),
+            ),
+            IconButton(
+                tooltip: 'Next day',
+                color: month.deep,
+                icon: const Icon(Icons.chevron_right),
+                onPressed: () => widget.onMove(1)),
+          ]),
           if (info.festival != null)
             Text(info.festival!,
                 textAlign: TextAlign.center,
@@ -632,9 +669,9 @@ class _StoryPageState extends State<StoryPage> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         duration: const Duration(seconds: 8),
         content: Text(e.code == 'noTelugu'
-            ? 'This phone needs a Telugu voice to read the story.'
+            ? 'This device needs a Telugu voice to read the story.'
             : 'The story could not be read aloud. Please try again.'),
-        action: e.code == 'noTelugu'
+        action: e.code == 'noTelugu' && !kIsWeb
             ? SnackBarAction(
                 label: 'Get voice',
                 onPressed: () => _voice.installTeluguVoice().ignore())
@@ -778,12 +815,15 @@ class LetterPage extends StatelessWidget {
             children: <Widget>[
               Text(heading, style: verse(28, maroon)),
               const SizedBox(height: 12),
-              SavedField(
-                initial: Store.instance.text(id),
-                hint: hint,
-                minLines: 14,
-                dictate: true,
-                onChanged: (v) => Store.instance.setText(id, v),
+              ListenableBuilder(
+                listenable: Store.instance,
+                builder: (context, _) => SavedField(
+                  initial: Store.instance.text(id),
+                  hint: hint,
+                  minLines: 14,
+                  dictate: true,
+                  onChanged: (v) => Store.instance.setText(id, v),
+                ),
               ),
             ],
           ),
@@ -800,7 +840,10 @@ class GoalsPage extends StatefulWidget {
 
 class _GoalsPageState extends State<GoalsPage> {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: Store.instance, builder: _page);
+
+  Widget _page(BuildContext context, Widget? _) {
     final store = Store.instance;
     return Scaffold(
       body: MugguPage(
@@ -891,6 +934,109 @@ class YearPage extends StatelessWidget {
                 ),
               ),
           ],
+        ),
+      );
+}
+
+class AccountPage extends StatelessWidget {
+  const AccountPage({super.key});
+
+  Future<void> _signOut(BuildContext context) async {
+    final sync = Sync.instance;
+    final clear = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Sign out'),
+        content: const Text(
+            'Keep your entries on this device, or remove them? Removing also '
+            'deletes voice notes recorded here, which are not saved online. '
+            'On a shared computer, choose Remove.'),
+        actions: <Widget>[
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Remove')),
+          FilledButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Keep')),
+        ],
+      ),
+    );
+    if (clear != null) await sync.signOut(clear: clear);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: MugguPage(
+          color: maroon,
+          child: ListenableBuilder(
+            listenable: Sync.instance,
+            builder: (context, _) {
+              final sync = Sync.instance;
+              final email = sync.email;
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(20, 26, 20, 32),
+                children: <Widget>[
+                  Text('Sync',
+                      textAlign: TextAlign.center, style: title(22, maroon)),
+                  const SizedBox(height: 14),
+                  Text(
+                      !sync.available
+                          ? sync.message ??
+                              'Sync is not set up in this build. Your entries '
+                                  'are saved on this device only.'
+                          : email == null
+                              ? 'Sign in to see the same diary on your phone '
+                                  'and in a browser. Without signing in, '
+                                  'entries stay on this device.'
+                              : 'Signed in as $email',
+                      style: body(18, ink)),
+                  const SizedBox(height: 8),
+                  if (sync.available && email == null)
+                    Text(
+                        'Synced entries are stored in Google Firebase. Voice '
+                        'notes always stay on the device that recorded them.',
+                        style: body(15, ink.withAlpha(190))),
+                  if (sync.available && email != null)
+                    Text(
+                        sync.waiting > 0
+                            ? '${sync.waiting} changes waiting to upload'
+                            : sync.online
+                                ? 'Everything is up to date'
+                                : 'Offline. Changes will upload later.',
+                        style: verse(16, maroon)),
+                  if (sync.available && sync.message != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Text(sync.message!,
+                          style: body(16, const Color(0xFFB3261E))),
+                    ),
+                  const SizedBox(height: 20),
+                  if (sync.available)
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                          backgroundColor: maroon,
+                          foregroundColor: cream,
+                          padding: const EdgeInsets.all(14)),
+                      onPressed: sync.busy
+                          ? null
+                          : email == null
+                              ? sync.signIn
+                              : () => _signOut(context),
+                      child: Text(
+                          sync.busy
+                              ? 'Please wait'
+                              : email == null
+                                  ? 'Sign in with Google'
+                                  : 'Sign out',
+                          style: body(18, cream)),
+                    ),
+                ],
+              );
+            },
+          ),
         ),
       );
 }

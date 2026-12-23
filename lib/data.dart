@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -152,30 +153,167 @@ class Store extends ChangeNotifier {
 
   String _key(DateTime d) => 'day.${Planner.year}-${Planner.monthDay(d)}';
 
-  DayEntry entry(DateTime d) => _cache.putIfAbsent(_key(d), () {
-        final raw = _prefs.getString(_key(d));
+  DayEntry entry(DateTime d) => _entryFor(_key(d));
+
+  DayEntry _entryFor(String key) => _cache.putIfAbsent(key, () {
+        final raw = _prefs.getString(key);
         if (raw == null) return DayEntry();
         return DayEntry.fromJson(jsonDecode(raw) as Map<String, dynamic>);
       });
 
   void saveEntry(DateTime d) {
-    _prefs.setString(_key(d), jsonEncode(entry(d).toJson()));
-    notifyListeners();
+    final key = _key(d);
+    _prefs.setString(key, jsonEncode(_entryFor(key).toJson()));
+    _touch(key);
   }
 
   /// Free text: letters, sankalpa, goal names, habit names.
   String text(String key) => _prefs.getString('text.$key') ?? '';
   void setText(String key, String value) {
     _prefs.setString('text.$key', value);
-    notifyListeners();
+    _touch('text.$key');
   }
 
   int count(String key) => _prefs.getInt('count.$key') ?? 0;
   void setCount(String key, int value) {
     _prefs.setInt('count.$key', value);
-    notifyListeners();
+    _touch('count.$key');
   }
 
   List<bool> lamps() => List<bool>.generate(
       Planner.length, (i) => entry(Planner.dateAt(i)).lit);
+
+  // ---- Sync bookkeeping, used by sync.dart ----
+  // Each item has a version (at.*) and the last version known to be online
+  // (synced.*). An item whose version is ahead still needs uploading.
+
+  void Function(String key)? onLocalChange;
+
+  static const Set<String> _deviceOnly = <String>{
+    'text.voice.language',
+    'count.story.size',
+  };
+
+  static bool isShared(String key) =>
+      (key.startsWith('day.') ||
+          key.startsWith('text.') ||
+          key.startsWith('count.')) &&
+      !_deviceOnly.contains(key);
+
+  void _touch(String key) {
+    if (isShared(key)) {
+      _prefs.setInt(
+          'at.$key',
+          math.max(DateTime.now().millisecondsSinceEpoch,
+              math.max(changedAt(key), syncedAt(key)) + 1));
+      onLocalChange?.call(key);
+    }
+    notifyListeners();
+  }
+
+  bool has(String key) => _prefs.containsKey(key);
+
+  /// Entries written before sync existed have no version, so count as 1.
+  int changedAt(String key) => _prefs.getInt('at.$key') ?? (has(key) ? 1 : 0);
+  int syncedAt(String key) => _prefs.getInt('synced.$key') ?? 0;
+  void markSynced(String key, int at) => _prefs.setInt('synced.$key', at);
+
+  List<String> sharedKeys() => _prefs.getKeys().where(isShared).toList();
+  List<String> unsynced() =>
+      sharedKeys().where((k) => changedAt(k) > syncedAt(k)).toList();
+
+  String? get owner => _prefs.getString('sync.owner');
+
+  Future<void> setOwner(String uid) async {
+    for (final k in _prefs.getKeys().toList()) {
+      if (k.startsWith('synced.')) await _prefs.remove(k);
+    }
+    await _prefs.setString('sync.owner', uid);
+  }
+
+  /// What goes online. Recordings stay on this device, so they are left out.
+  String payload(String key) {
+    if (key.startsWith('day.')) {
+      return jsonEncode(_entryFor(key).toJson()..remove('notes'));
+    }
+    return jsonEncode(key.startsWith('count.')
+        ? _prefs.getInt(key) ?? 0
+        : _prefs.getString(key) ?? '');
+  }
+
+  void write(String key, String payload,
+      {required int at, required int synced}) {
+    final value = jsonDecode(payload);
+    if (key.startsWith('day.')) {
+      final notes = _entryFor(key).notes;
+      final entry = DayEntry.fromJson(value as Map<String, dynamic>)
+        ..notes = notes;
+      _cache[key] = entry;
+      _prefs.setString(key, jsonEncode(entry.toJson()));
+    } else if (key.startsWith('count.')) {
+      _prefs.setInt(key, (value as num).toInt());
+    } else {
+      _prefs.setString(key, value as String);
+    }
+    _prefs.setInt('at.$key', at);
+    markSynced(key, synced);
+    notifyListeners();
+  }
+
+  /// Combines two versions that changed separately, without losing writing.
+  /// Both devices reach the same answer because the order is always the same.
+  static String merge(String key, String older, String newer) {
+    if (older == newer) return newer;
+    String join(String a, String b) {
+      if (a.trim().isEmpty || b.contains(a)) return b;
+      if (b.trim().isEmpty || a.contains(b)) return a;
+      return '$a\n\n$b';
+    }
+
+    if (key.startsWith('day.')) {
+      final a = DayEntry.fromJson(jsonDecode(older) as Map<String, dynamic>);
+      final b = DayEntry.fromJson(jsonDecode(newer) as Map<String, dynamic>);
+      b.diary = join(a.diary, b.diary);
+      b.shloka = join(a.shloka, b.shloka);
+      for (var i = 0; i < 8; i++) {
+        b.habits[i] = a.habits[i] || b.habits[i];
+      }
+      final seen = b.sketch.map(jsonEncode).toSet();
+      b.sketch = <List<double>>[
+        ...a.sketch.where((s) => !seen.contains(jsonEncode(s))),
+        ...b.sketch,
+      ];
+      return jsonEncode(b.toJson()..remove('notes'));
+    }
+    if (key.startsWith('count.')) {
+      return jsonEncode(math.max((jsonDecode(older) as num).toInt(),
+          (jsonDecode(newer) as num).toInt()));
+    }
+    if (key.startsWith('text.letter') || key == 'text.sankalpa') {
+      return jsonEncode(
+          join(jsonDecode(older) as String, jsonDecode(newer) as String));
+    }
+    return newer;
+  }
+
+  /// Ids of every recording on this device.
+  List<String> recordings() => <String>[
+        for (final k in _prefs.getKeys())
+          if (k.startsWith('day.'))
+            for (final n in _entryFor(k).notes) n.id
+      ];
+
+  /// Clears all entries from this device. Online copies are not touched.
+  Future<void> wipe() async {
+    for (final k in _prefs.getKeys().toList()) {
+      if (isShared(k) ||
+          k.startsWith('at.') ||
+          k.startsWith('synced.') ||
+          k == 'sync.owner') {
+        await _prefs.remove(k);
+      }
+    }
+    _cache.clear();
+    notifyListeners();
+  }
 }

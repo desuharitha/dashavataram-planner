@@ -1,32 +1,37 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data.dart';
 import 'style.dart';
+import 'voice_native.dart' if (dart.library.js_interop) 'voice_web.dart';
 
-/// Talks to native/MainActivity.kt for recording, playback and dictation.
+/// Recording, playback, dictation and narration. The work is done by
+/// native/MainActivity.kt on Android and native/voice.js in a browser.
 class Voice extends ChangeNotifier {
   Voice._() {
-    _channel.setMethodCallHandler((call) async {
-      if (call.method == 'recordingStopped') _keep(call.arguments == true);
-      if (call.method == 'sentence') {
-        sentence = call.arguments as int;
+    _channel = VoiceBackend(_onEvent);
+  }
+
+  void _onEvent(String event, Object? value) {
+    switch (event) {
+      case 'recordingStopped':
+        _keep(value == true);
+      case 'sentence':
+        sentence = (value! as num).toInt();
         notifyListeners();
-      }
-      if (call.method == 'narrationDone') {
+      case 'narrationDone':
         narrating = null;
         sentence = 0;
         notifyListeners();
-      }
-      if (call.method == 'playbackDone') {
+      case 'playbackDone':
         playing = null;
         notifyListeners();
-      }
-    });
+    }
   }
 
   static final Voice instance = Voice._();
-  static const MethodChannel _channel = MethodChannel('planner/voice');
+  late final VoiceBackend _channel;
 
   DateTime? recordingFor;
   String? playing;
@@ -94,6 +99,19 @@ class Voice extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Removes audio files when entries are cleared from this device.
+  Future<void> deleteFiles(List<String> ids) async {
+    for (final id in ids) {
+      try {
+        await _channel.invokeMethod<bool>('delete', id);
+      } on PlatformException {
+        // Already gone.
+      } on MissingPluginException {
+        return;
+      }
+    }
+  }
+
   Future<void> narrate(int month, int from) async {
     await _channel.invokeMethod<bool>('narrate', <String, dynamic>{
       'lines': Planner.instance.stories[month - 1],
@@ -151,7 +169,9 @@ class _DictateBarState extends State<DictateBar> {
       _say(
           context,
           e.code == 'missing'
-              ? 'Dictation needs the Google app installed on this phone.'
+              ? (kIsWeb
+                  ? 'This browser cannot take dictation. Try Chrome.'
+                  : 'Dictation needs the Google app installed on this phone.')
               : 'Dictation did not start. Please try again.');
     } on MissingPluginException {
       if (mounted) _say(context, 'Voice is not included in this build.');
@@ -269,7 +289,7 @@ class VoiceNotes extends StatelessWidget {
                     await voice.stop();
                   } else if (!await voice.record(date) && context.mounted) {
                     _say(context,
-                        'Allow the microphone in Settings to record.');
+                        'Allow the microphone for this app to record.');
                   }
                 }, 'Recording did not start. Please try again.'),
               ),
