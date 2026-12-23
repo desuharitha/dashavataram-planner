@@ -1,9 +1,9 @@
 {
-  apiKey: "AIzaSyCuZ9p05LJRDuIqaOuFUTboyGP8I3gQNVs",
-  authDomain: "dashavataram-planner.firebaseapp.com",
-  projectId: "dashavataram-planner",
-  storageBucket: "dashavataram-planner.firebasestorage.app",
-  messagingSenderId: "215283955524",
-  appId: "1:215283955524:web:83f5373299a34302514911",
+  "apiKey": "AIzaSyCuZ9p05LJRDuIqaOuFUTboyGP8I3gQNVs",
+  "authDomain": "dashavataram-planner.firebaseapp.com",
+  "projectId": "dashavataram-planner",
+  "storageBucket": "dashavataram-planner.firebasestorage.app",
+  "messagingSenderId": "215283955524",
+  "appId": "1:215283955524:web:83f5373299a34302514911",
   "androidAppId": "1:215283955524:android:f0fed927e61b5828514911"
 }
